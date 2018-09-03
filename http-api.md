@@ -87,6 +87,9 @@
 ```
 
 # 4. getitem  
+
+curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444", "data":{"itemid":1, "itemtype":1}}' http://127.0.0.1:9192/v1/getitem
+
 - POST
 - URL v1/getitem
 - Body
@@ -122,6 +125,8 @@
 - 说明 获取某个 zone下面的所有item，调用getitem，知道返回的items的个数小于 size为止
     
 # 5. SNMP 配置
+curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444", "data":{"snmp_type":"get", "itemid":11,"index":0,"oids":{"software_version":"","wan_link_status":0,"lan_link_status":0}}}' http://127.0.0.1:9192/v1/snmp
+
 - POST
 - URL v1/snmp
 - Body
@@ -132,6 +137,7 @@
     {
         "snmp_type": ""  -- value is "get" or "set"
         "itemid":int     --  要操作的设备id 
+        "index" : int    --- 一般填写0， 操作snmp table 填写索引值
         "oids":
         {
             一下成员，动态，根据具体页面设置即可, 对于get int填写0， string 填写 "" 
