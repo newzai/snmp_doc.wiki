@@ -68,6 +68,10 @@
     }
 }
 ```
+- Test  
+
+curl -X POST -H 'content-type: application/json' -d '{"username":"admin", "password":"123456"}' http://118.126.91.183:9192/v1/login
+
 
 # 3. logout 
 - POST
@@ -100,8 +104,6 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
     {
         "itemid": int  -- zoneid or devid or userid
         "itemtype": int -- 1 zone, 2 dev , 3 user
-        "offset": int  -- 偏移
-        "size":int    --  返回的数据个数最大值
     }
 }
 ```
@@ -122,12 +124,12 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
     }
 }
 ```
-- 说明 获取某个 zone下面的所有item，调用getitem，知道返回的items的个数小于 size为止
+- Test 
+
+curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444", "data":{"itemid":1, "itemtype":1}}' http://118.126.91.183:9192/v1/getitem
+
     
 # 5. SNMP 配置
-curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444", "data":{"snmp_type":"get", "itemid":11,"index":0,"oids":{"software_version":"","wan_link_status":0,"lan_link_status":0}}}' http://127.0.0.1:9192/v1/snmp
-
-
 
 - POST
 - URL v1/snmp
@@ -168,6 +170,10 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
     }
 }
 ```
+- Test
+
+ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444", "data":{"snmp_type":"get", "itemid":4,"index":1,"oids":{"software_version":"","wan_link_status":0,"lan_link_status":0}}}'  http://118.126.91.183:9192/v1/snmp
+ 
 
 # 6. SNMP 批量配置
 - 说明，只能批量配置，归属自己的设备
