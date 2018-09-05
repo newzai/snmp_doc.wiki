@@ -127,6 +127,8 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
 # 5. SNMP 配置
 curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444", "data":{"snmp_type":"get", "itemid":11,"index":0,"oids":{"software_version":"","wan_link_status":0,"lan_link_status":0}}}' http://127.0.0.1:9192/v1/snmp
 
+
+
 - POST
 - URL v1/snmp
 - Body
