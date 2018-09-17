@@ -186,13 +186,7 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
     "data":
     {
         "dev_type": "" --要批量配置的设备类型
-        "itemids":     -- 如果 itemids 列表为 empty，则批量配置当前用户下面的所有设备，否则为指定列表
-        [
-            itemid_1,
-            itemid_2,
-            ...
-            itemid_n
-        ]
+        "itempath": "" -- 指定 zone path ，在该path下面的所有指定设备会被批量处理
         "oids":
         {
             "oid1": int or str
@@ -211,12 +205,12 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
     "data":
     {
         "ok_items":   --所谓的成功是直snmp命令发送成功， 如果用于固件 ftp升级，不代表固件ftp升级成功，只能说是把升级命令发送到了设备
-        {
+        [
             {
                 "itemid":int,
                 "itemname":""
             }
-        }
+        ]
         "error_items":
         [
            {
