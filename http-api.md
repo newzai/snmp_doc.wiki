@@ -6,6 +6,11 @@
 - [4. getitem](#4-getitem)
 - [5. SNMP 配置](#5-snmp-配置)
 - [6. SNMP 批量配置](#6-snmp-批量配置)
+    - [批量FTP升级](#批量ftp升级)
+    - [批量重启](#批量重启)
+    - [批量恢复出厂设置](#批量恢复出厂设置)
+    - [批量备份配置文件](#批量备份配置文件)
+    - [批量配置](#批量配置)
 - [7. modify_password  修改自己的用户名和密码](#7-modify_password--修改自己的用户名和密码)
 - [8. getusers  -- for admin](#8-getusers-----for-admin)
 - [9. create_user -- for admin](#9-create_user----for-admin)
@@ -15,6 +20,9 @@
     - [12.1. 固件查询](#121-固件查询)
     - [12.2. 固件上传](#122-固件上传)
     - [12.3. 固件删除](#123-固件删除)
+- [13. FTP 固件升级](#13-ftp-固件升级)
+    - [13.1. ftp 升级](#131-ftp-升级)
+    - [13.2. ftp 升级状态查询](#132-ftp-升级状态查询)
 
 <!-- /TOC -->
 # 1. common
@@ -29,6 +37,7 @@
     {
         "zoneid": int   -- top(root) zone
         "zonename": ""  -- top(root) zone name
+        "zonepath": ""  
     }
 }
 ```
@@ -223,6 +232,79 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
     }
 }
 ```
+## 批量FTP升级
+包含ftp升级相关参数 
+
+```json
+{
+    "oids":
+    {
+        "usl_ftp_server_ip":"118.126.91.183",
+        "usl_ftp_server_port":21,
+        "usl_ftp_user_name":"uftp",
+        "usl_ftp_user_passwd":"123456789",
+        "usl_ftp_file_size":"380605",
+        "usl_ftp_soft_file_name":"klph-40b19.tar"
+    }
+}
+```  
+            
+## 批量重启
+```json
+{
+    "oids":
+    {
+        "usl_reboot_device":"reboot"
+    }
+}
+```
+
+## 批量恢复出厂设置
+```json
+{
+    "oids":
+    {
+        "usl_set_default":"default"
+    }
+}
+```
+## 批量备份配置文件
+```json
+{
+    "oids":
+    {
+        "usl_ftp_server_ip":"118.126.91.183",
+        "usl_ftp_server_port":21,
+        "usl_ftp_user_name":"uftp",
+        "usl_ftp_user_passwd":"123456789",
+        "usl_ftp_save_cfg_file_name":"default"
+    }
+}
+```  
+
+usl_ftp_save_cfg_file_name 名称随意给即可，服务器会统一文件名称为 设备的ntid_YYmmDD_HHMMSS.cfg
+## 批量配置
+
+以下列出的字段支持批量配置，可以出现在 请求消息 的oids参数中；  
+
+|名称|jsonKey|默认值|说明| 
+|----|:----:|:----|:---:|
+| 语言模式 |	k518_language_mode |               缺省：0 |   //中文 |  
+| http模式 |	k518_http_mode   |                 缺省：0 |  //http模式 |  
+|http端口 |	k518_http_port  |                  缺省：80  |  |
+|telnet端口 |	k518_telnet_port   |               缺省：23  |   |
+|sip本地端口 |	k518_sip_local_port  |             缺省：5060   |   |
+|二次拨号模式|	k518_dtmf_relay_mode |             缺省：0  |//2833模式  |
+|语音算法列表|	k518_codec_type_list   |           缺省："3 1 0 4 2"  ||
+|热线使能开关|k518_hotline_enable   |            缺省：0   |//关闭   |
+|热线号码	|k518_hotline_number   |            缺省："690" |  |
+|热线账号|	k518_hotline_account|              缺省：0     | |
+|麦克风音量	| k518_microphone_volume |           缺省：6    | | 
+|扬声器音量 |	k518_speaker_volume         |      缺省：4   | |  
+|挂机等待时间	|k518_hookon_wait_time  |           缺省：10  |   
+|铃声类型	|k518_ring_style     |              缺省：0    |
+|振铃音量	|k518_ring_volume     |             缺省：7     |
+
 
 # 7. modify_password  修改自己的用户名和密码
 - POST
@@ -254,20 +336,29 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
 ```json
 {
     "token":""
+    "data":
+    {
+        "zoneid": int 
+    }
 }
 ```
+
+
+
 - Response
 ```json
 {
     "result": 0         -- or other, 0 is ok, if ok has data
     "message": "OK"     -- or other error message
     "data":
-    [
+    {
+        "users":[
         userinfo_1,
         userinfo_2,
         ...
         userinfo_i
-    ]
+        ]
+    }
 }
 ```
 # 9. create_user -- for admin
@@ -339,7 +430,6 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
 ```
 
 # 12. 固件管理  -- for admin
-
 ## 12.1. 固件查询
 
 - POST
@@ -372,9 +462,10 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
 ```
 
 ## 12.2. 固件上传
+
 - 首先需要上传到http 文件服务器后，并把上传后得到的URL，反馈到服务器，服务器进行入库登记
 - POST
-- URL v1/record_hardware
+- URL v1/record_hardware  上传地址  v1/upload_hardware
 - Body
 ```json
 {
@@ -416,3 +507,74 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
 }
 ```
 - HTTP 文件服务器删除  Response返回成功后，还需要删除HTTP 文件服务器的对应文件
+
+# 13. FTP 固件升级
+## 13.1. ftp 升级
+
+- 使用 snmp set命令，参考 snmp接口；需要包含以下字段
+    usl_ftp_server_ip  
+    usl_ftp_server_port  
+    usl_ftp_user_name  
+    usl_ftp_user_passwd  
+    usl_ftp_file_size  
+    usl_ftp_soft_file_name  
+- URL  v1/snmp
+
+```json
+{
+	"token":"111-222-333-4444",
+	"data":
+	{
+		"snmp_type":"set",
+		"itemid":5,
+		"index":0,
+		"oids":
+		{
+			"usl_ftp_server_ip":"118.126.91.183",
+			"usl_ftp_server_port":21,
+			"usl_ftp_user_name":"uftp",
+			"usl_ftp_user_passwd":"123456789",
+			"usl_ftp_file_size":"380605",
+			"usl_ftp_soft_file_name":"klph-40b19.tar"
+		}
+	}
+}
+```
+## 13.2. ftp 升级状态查询
+
+- POST 
+- URL /v1/ftp_upgrade_status
+- Body 
+```json
+{
+    "token":
+    "data:"
+    {
+        itemid: int  -- 查询单个设备
+        itempath: string --查询批量ftp升级
+        dev_type: string --查询批量ftp升级
+    }
+}
+```
+- Response
+```json
+{
+    "result": 0         -- or other, 0 is ok, if ok has data
+    "message": "OK"     -- or other error message
+    "data":
+    {
+       "upgrades": [ftp_upgrade_info...]
+    }
+}
+```
+
+- ftp_upgrade_info
+```json
+{
+    itemid: int 
+    itemname: string
+    itempath: string
+    dev_type: string
+    result :
+}
+```
