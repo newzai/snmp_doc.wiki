@@ -6,11 +6,11 @@
 - [4. getitem](#4-getitem)
 - [5. SNMP 配置](#5-snmp-配置)
 - [6. SNMP 批量配置](#6-snmp-批量配置)
-    - [批量FTP升级](#批量ftp升级)
-    - [批量重启](#批量重启)
-    - [批量恢复出厂设置](#批量恢复出厂设置)
-    - [批量备份配置文件](#批量备份配置文件)
-    - [批量配置](#批量配置)
+    - [6.1. 批量FTP升级](#61-批量ftp升级)
+    - [6.2. 批量重启](#62-批量重启)
+    - [6.3. 批量恢复出厂设置](#63-批量恢复出厂设置)
+    - [6.4. 批量备份配置文件](#64-批量备份配置文件)
+    - [6.5. 批量配置](#65-批量配置)
 - [7. modify_password  修改自己的用户名和密码](#7-modify_password--修改自己的用户名和密码)
 - [8. getusers  -- for admin](#8-getusers-----for-admin)
 - [9. create_user -- for admin](#9-create_user----for-admin)
@@ -19,7 +19,6 @@
 - [12. 固件管理  -- for admin](#12-固件管理-----for-admin)
     - [12.1. 固件查询](#121-固件查询)
     - [12.2. 固件上传](#122-固件上传)
-    - [12.3. 固件删除](#123-固件删除)
 - [13. FTP 固件升级](#13-ftp-固件升级)
     - [13.1. ftp 升级](#131-ftp-升级)
     - [13.2. ftp 升级状态查询](#132-ftp-升级状态查询)
@@ -232,7 +231,7 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
     }
 }
 ```
-## 批量FTP升级
+## 6.1. 批量FTP升级
 包含ftp升级相关参数 
 
 ```json
@@ -249,7 +248,7 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
 }
 ```  
             
-## 批量重启
+## 6.2. 批量重启
 ```json
 {
     "oids":
@@ -259,7 +258,7 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
 }
 ```
 
-## 批量恢复出厂设置
+## 6.3. 批量恢复出厂设置
 ```json
 {
     "oids":
@@ -268,7 +267,7 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
     }
 }
 ```
-## 批量备份配置文件
+## 6.4. 批量备份配置文件
 ```json
 {
     "oids":
@@ -283,7 +282,7 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
 ```  
 
 usl_ftp_save_cfg_file_name 名称随意给即可，服务器会统一文件名称为 设备的ntid_YYmmDD_HHMMSS.cfg
-## 批量配置
+## 6.5. 批量配置
 
 以下列出的字段支持批量配置，可以出现在 请求消息 的oids参数中；  
 
@@ -438,7 +437,9 @@ usl_ftp_save_cfg_file_name 名称随意给即可，服务器会统一文件名�
 ```json
 {
     "token":""
-
+    "data":{
+        "dev_type":"KN518"| "KN519"
+    }
 }
 ```
 - Response
@@ -448,14 +449,12 @@ usl_ftp_save_cfg_file_name 名称随意给即可，服务器会统一文件名�
     "message": "OK"     -- or other error message
     "data":
     {
-        "hardwares":
+        "files":
         [
-            {
-                "name":"",
-                "url":"",
-                "dev_type":"",
-                "version":""
-            }
+            filename1,
+            filename2,
+            ....
+            filenameN
         ]
     }
 }
@@ -463,50 +462,11 @@ usl_ftp_save_cfg_file_name 名称随意给即可，服务器会统一文件名�
 
 ## 12.2. 固件上传
 
-- 首先需要上传到http 文件服务器后，并把上传后得到的URL，反馈到服务器，服务器进行入库登记
-- POST
-- URL v1/record_hardware  上传地址  v1/upload_hardware
-- Body
-```json
-{
-    "token":"",
-    "data":
-    {
-        "name":"",
-        "url": "" -- 从http 文件上传后得到的url， 
-        "dev_type":""
-        "version":""
-    }
-}
-```
-- Response
-```json
-{
-    "result": 0         -- or other, 0 is ok, if ok has data
-    "message": "OK"     -- or other error message
-}
-```
-## 12.3. 固件删除
-- POST
-- URL v1/delete_hardware_record
-- Body
-```json
-{
-    "token":"",
-    "data":
-    {
-        "name":""
-    }
-}
-```
-- Response
-```json
-{
-    "result": 0         -- or other, 0 is ok, if ok has data
-    "message": "OK"     -- or other error message
-}
-```
-- HTTP 文件服务器删除  Response返回成功后，还需要删除HTTP 文件服务器的对应文件
+通过  From 表单上传  
+
+
+
+
 
 # 13. FTP 固件升级
 ## 13.1. ftp 升级
