@@ -5,6 +5,7 @@
 - [3. logout](#3-logout)
 - [4. getitem](#4-getitem)
 - [5. SNMP 配置](#5-snmp-配置)
+    - [5.1. 获取配置文件](#51-获取配置文件)
 - [6. SNMP 批量配置](#6-snmp-批量配置)
     - [6.1. 批量FTP升级](#61-批量ftp升级)
     - [6.2. 批量重启](#62-批量重启)
@@ -182,6 +183,36 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
 
  curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444", "data":{"snmp_type":"get", "itemid":4,"index":1,"oids":{"software_version":"","wan_link_status":0,"lan_link_status":0}}}'  http://118.126.91.183:9192/v1/snmp
  
+## 5.1. 获取配置文件 
+- SNMP 配置更新之前，可以获取配置文件列表
+- POST 
+- URL v1/get_config_file
+- Body 
+```json
+{
+    "token":""
+    "data":
+    {
+        "itemid": 5
+    }
+}
+```
+- Response 
+```json
+{
+    "result": 0         -- or other, 0 is ok, if ok has data
+    "message": "OK"     -- or other error message
+    "data":
+    {
+        "files":{
+            file1,
+            file2,
+            ...,
+            fileN
+        }
+    }
+}
+```
 
 # 6. SNMP 批量配置
 - 说明，只能批量配置，归属自己的设备
