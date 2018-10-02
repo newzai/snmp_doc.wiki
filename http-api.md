@@ -213,6 +213,8 @@ curl -X POST -H 'content-type: application/json' -d '{"token":"111-222-333-4444"
     }
 }
 ```
+- 把获取到的files的 任意一个文件名称放到 oids的字段 usl_ftp_restore_cfg_file_name 即可
+
 
 # 6. SNMP 批量配置
 - 说明，只能批量配置，归属自己的设备
